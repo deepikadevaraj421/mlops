@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLOps Orchestrator - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">AetherML</span>
+      </div>
+      
+      <nav style="flex: 1;">
+        <ul class="nav-links">
+          <li class="nav-item active">
+            <a href="index.html">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+              Overview
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pipeline.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3 3L22 4"></path>
+              </svg>
+              Orchestrator
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="monitoring.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
+              </svg> Drift & Alerts
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="models.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+              </svg>
+              Model Registry
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="system-status-widget">
+          <div class="widget-title">
+            <span>Core Telemetry</span>
+            <span class="status-dot pulsing"></span>
+          </div>
+          <div class="widget-row">
+            <span>GPU Load:</span>
+            <span class="widget-value" id="sidebar-gpu">48%</span>
+          </div>
+          <div class="widget-row">
+            <span>GPU Temp:</span>
+            <span class="widget-value">67°C</span>
+          </div>
+          <div class="widget-row">
+            <span>Memory:</span>
+            <span class="widget-value" id="sidebar-mem">11.2 GB</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content">
+      <header>
+        <div class="header-title">
+          <h1>Cluster Overview</h1>
+          <p>Real-time machine learning telemetry and pipeline execution control center.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="showToast('Initiating telemetry report export...')">Export Logs</button>
+          <a href="pipeline.html" class="btn btn-primary">Launch Orchestrator</a>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-label">Inference Requests (24h)</div>
+          <div class="stat-value" id="stat-requests">1,024,580</div>
+          <div class="stat-trend trend-up">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            +14.8%
+          </div>
+        </div>
+        
+        <div class="card stat-card">
+          <div class="stat-label">Production Accuracy</div>
+          <div class="stat-value" id="stat-accuracy">98.42%</div>
+          <div class="stat-trend trend-neutral">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+            Optimal
+          </div>
+        </div>
+        
+        <div class="card stat-card">
+          <div class="stat-label">Active Deployments</div>
+          <div class="stat-value">12 Pods</div>
+          <div class="stat-trend trend-up">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            100% healthy
+          </div>
+        </div>
+        
+        <div class="card stat-card">
+          <div class="stat-label">Model Traffic Split</div>
+          <div class="stat-value">Canary Active</div>
+          <div class="stat-trend trend-up" style="color: var(--secondary);">
+            V1: 50% | V2: 50%
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Layout Columns -->
+      <section class="dashboard-grid">
+        <!-- Left Side Cards: System Health & Performance Info -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Cluster Compute Health
+              </h2>
+              <span class="status-dot pulsing" style="background: var(--success); box-shadow: 0 0 8px var(--success);"></span>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.4rem;">
+                  <span class="metric-lbl">CPU Compute Util</span>
+                  <span class="metric-val" id="top-cpu">34%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: 34%; height: 100%; background: linear-gradient(to right, var(--secondary), #0891b2); transition: width 1s ease;"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.4rem;">
+                  <span class="metric-lbl">NVIDIA V100 GPU Memory Load</span>
+                  <span class="metric-val" id="top-gpu">48%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: 48%; height: 100%; background: linear-gradient(to right, var(--primary), #4f46e5); transition: width 1s ease;"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.4rem;">
+                  <span class="metric-lbl">Node RAM Consumption</span>
+                  <span class="metric-val" id="top-mem">70%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                  <div style="width: 70%; height: 100%; background: linear-gradient(to right, var(--warning), #d97706); transition: width 1s ease;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                Registered Telemetry Signatures
+              </h2>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--panel-border); border-radius: 10px;">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.95rem;">FraudClassifier-v1.0.4</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Deployed: May 12, 2026 | Production</div>
+                </div>
+                <span class="model-card-tag tag-prod">PROD</span>
+              </div>
+              
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--panel-border); border-radius: 10px;">
+                <div>
+                  <div style="font-weight: 600; font-size: 0.95rem;">FraudClassifier-v2.0.0-Beta</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">Deployed: May 24, 2026 | Canary Shadow</div>
+                </div>
+                <span class="model-card-tag tag-shadow">SHADOW</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Live Log Console -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Live Telemetry Console
+            </h2>
+            <button class="btn" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" onclick="document.getElementById('home-terminal').innerHTML = ''">Clear</button>
+          </div>
+          
+          <div class="terminal-panel" id="home-terminal" style="flex: 1; min-height: 380px;">
+            <!-- Append dynamic terminal logs here -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

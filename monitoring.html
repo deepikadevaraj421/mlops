@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLOps Orchestrator - Model Drift Telemetry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">AetherML</span>
+      </div>
+      
+      <nav style="flex: 1;">
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="index.html">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+              Overview
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pipeline.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3 3L22 4"></path>
+              </svg>
+              Orchestrator
+            </a>
+          </li>
+          <li class="nav-item active">
+            <a href="monitoring.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
+              </svg> Drift & Alerts
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="models.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+              </svg>
+              Model Registry
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="system-status-widget">
+          <div class="widget-title">
+            <span>Core Telemetry</span>
+            <span class="status-dot pulsing"></span>
+          </div>
+          <div class="widget-row">
+            <span>GPU Load:</span>
+            <span class="widget-value" id="sidebar-gpu">48%</span>
+          </div>
+          <div class="widget-row">
+            <span>GPU Temp:</span>
+            <span class="widget-value">67°C</span>
+          </div>
+          <div class="widget-row">
+            <span>Memory:</span>
+            <span class="widget-value" id="sidebar-mem">11.2 GB</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content">
+      <header>
+        <div class="header-title">
+          <h1>Model Drift Monitoring</h1>
+          <p>Track real-time distribution decay, feature skew shifts, and model decay signatures.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="showToast('Re-baselining metric thresholds...')">Re-Baseline Signals</button>
+        </div>
+      </header>
+
+      <div class="monitoring-layout">
+        <!-- Left Side: Simulator Sliders -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Canary Simulation
+              </h2>
+            </div>
+            
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
+              Simulate covariate shift in incoming model payloads (e.g. dynamic seasonal trends or product campaign skews). Shift the slider to test system resilience.
+            </p>
+            
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Covariate Drift Shift (PSI)</span>
+                <span id="drift-val">10%</span>
+              </div>
+              <input type="range" id="drift-slider" class="slider-input" min="0" max="100" value="15">
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding: 0.85rem; background: rgba(255,255,255,0.02); border: 1px solid var(--panel-border); border-radius: 8px;">
+              <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
+                <span style="color: var(--primary); font-weight: 600;">System Rule:</span> If population stability index (PSI) surpasses <span style="color: var(--danger); font-weight:600;">65%</span>, a critical model decay warning is broadcasted to orchestrator nodes.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Anomaly Alert Banner (Triggered by drift-slider) -->
+          <div class="anomaly-alert-banner" id="drift-alert-banner">
+            <div class="alert-icon">!</div>
+            <div class="alert-details">
+              <h4>Drift Anomaly Threshold Exceeded</h4>
+              <p>PSI index calculated at <span id="alert-drift-idx">0.78</span>. Model degradation predicted. Triggering retraining task.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: SVG Graph & Logs -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24"><path d="M7 12l3-3 3 3 4-4M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                Feature Density Distribution
+              </h2>
+              <div style="display: flex; gap: 1rem; font-size: 0.75rem;">
+                <span style="display: flex; align-items: center; gap: 0.25rem;"><span style="width: 8px; height: 8px; border-radius:50%; background: var(--info); display: inline-block;"></span> Baseline</span>
+                <span style="display: flex; align-items: center; gap: 0.25rem;"><span style="width: 8px; height: 8px; border-radius:50%; background: var(--primary); display: inline-block;"></span> Deployed V2</span>
+              </div>
+            </div>
+            
+            <div class="chart-container" style="height: 240px; background: rgba(5,6,12,0.4); border-radius:12px; border: 1px solid var(--panel-border); padding: 10px;">
+              <!-- Dynamic bell curve plot -->
+              <svg class="distribution-chart-svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+                <!-- X & Y Axes -->
+                <line x1="20" y1="220" x2="380" y2="220" stroke="var(--text-dark)" stroke-width="1" />
+                <line x1="20" y1="20" x2="20" y2="220" stroke="var(--text-dark)" stroke-width="1" />
+                
+                <!-- Curves elements plotted from app.js -->
+                <path id="curve-baseline" class="chart-baseline" d="" />
+                <path id="curve-production" class="chart-production" d="" />
+              </svg>
+            </div>
+          </div>
+          
+          <div class="card" style="display: flex; flex-direction: column;">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Drift Logs Feed
+              </h2>
+              <button class="btn" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" onclick="document.getElementById('monitoring-terminal').innerHTML = ''">Clear Console</button>
+            </div>
+            
+            <div class="terminal-panel" id="monitoring-terminal" style="min-height: 200px;">
+              <!-- Simulated telemetry logs output here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

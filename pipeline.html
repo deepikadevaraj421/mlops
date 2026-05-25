@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLOps Orchestrator - Visual Pipeline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-text">AetherML</span>
+      </div>
+      
+      <nav style="flex: 1;">
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="index.html">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+              Overview
+            </a>
+          </li>
+          <li class="nav-item active">
+            <a href="pipeline.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3 3L22 4"></path>
+              </svg>
+              Orchestrator
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="monitoring.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path>
+              </svg> Drift & Alerts
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="models.html">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+              </svg>
+              Model Registry
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="system-status-widget">
+          <div class="widget-title">
+            <span>Core Telemetry</span>
+            <span class="status-dot pulsing"></span>
+          </div>
+          <div class="widget-row">
+            <span>GPU Load:</span>
+            <span class="widget-value" id="sidebar-gpu">48%</span>
+          </div>
+          <div class="widget-row">
+            <span>GPU Temp:</span>
+            <span class="widget-value">67°C</span>
+          </div>
+          <div class="widget-row">
+            <span>Memory:</span>
+            <span class="widget-value" id="sidebar-mem">11.2 GB</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content">
+      <header>
+        <div class="header-title">
+          <h1>Pipeline Orchestrator</h1>
+          <p>Visually compile, train, evaluate, and shadow deploy deep neural networks.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn" id="btn-reset-pipeline">Reset Canvas</button>
+          <button class="btn btn-primary btn-success" id="btn-run-pipeline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Execute Pipeline
+          </button>
+        </div>
+      </header>
+
+      <section class="pipeline-orchestrator">
+        <!-- Visual DAG Canvas Grid -->
+        <div class="pipeline-canvas-container">
+          
+          <!-- Node 1: Ingestion -->
+          <div class="pipeline-node status-pending" id="node-ingest">
+            <div class="node-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </div>
+            <span class="node-name">Data Ingest</span>
+            <span class="node-status">Pending</span>
+          </div>
+
+          <!-- Connector 1 -->
+          <svg class="pipeline-connector-svg" width="40" height="40" style="flex-shrink: 0; overflow: visible;">
+            <path id="line-1" class="connector-line" d="M 0,20 L 40,20" />
+          </svg>
+
+          <!-- Node 2: Preprocess -->
+          <div class="pipeline-node status-pending" id="node-preprocess">
+            <div class="node-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            </div>
+            <span class="node-name">Preprocess</span>
+            <span class="node-status">Pending</span>
+          </div>
+
+          <!-- Connector 2 -->
+          <svg class="pipeline-connector-svg" width="40" height="40" style="flex-shrink: 0; overflow: visible;">
+            <path id="line-2" class="connector-line" d="M 0,20 L 40,20" />
+          </svg>
+
+          <!-- Node 3: Train -->
+          <div class="pipeline-node status-pending" id="node-train">
+            <div class="node-icon">
+              <svg viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="node-name">Model Training</span>
+            <span class="node-status">Pending</span>
+          </div>
+
+          <!-- Connector 3 -->
+          <svg class="pipeline-connector-svg" width="40" height="40" style="flex-shrink: 0; overflow: visible;">
+            <path id="line-3" class="connector-line" d="M 0,20 L 40,20" />
+          </svg>
+
+          <!-- Node 4: Eval -->
+          <div class="pipeline-node status-pending" id="node-eval">
+            <div class="node-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <span class="node-name">Evaluation</span>
+            <span class="node-status">Pending</span>
+          </div>
+
+          <!-- Connector 4 -->
+          <svg class="pipeline-connector-svg" width="40" height="40" style="flex-shrink: 0; overflow: visible;">
+            <path id="line-4" class="connector-line" d="M 0,20 L 40,20" />
+          </svg>
+
+          <!-- Node 5: Registry -->
+          <div class="pipeline-node status-pending" id="node-registry">
+            <div class="node-icon">
+              <svg viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-2m-4-1v8m0 0l3-3m-3 3L9 8m-5 5h2.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293h3.172a1 1 0 00.707-.293l2.414-2.414a1 1 0 01.707-.293H20"/></svg>
+            </div>
+            <span class="node-name">Registry</span>
+            <span class="node-status">Pending</span>
+          </div>
+
+          <!-- Connector 5 -->
+          <svg class="pipeline-connector-svg" width="40" height="40" style="flex-shrink: 0; overflow: visible;">
+            <path id="line-5" class="connector-line" d="M 0,20 L 40,20" />
+          </svg>
+
+          <!-- Node 6: Shadow Deploy -->
+          <div class="pipeline-node status-pending" id="node-deploy">
+            <div class="node-icon">
+              <svg viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <span class="node-name">Shadow Deploy</span>
+            <span class="node-status">Pending</span>
+          </div>
+
+        </div>
+
+        <!-- Terminal Output -->
+        <div class="card" style="display: flex; flex-direction: column;">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24"><path d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Orchestrator Terminal logs
+            </h2>
+            <button class="btn" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" onclick="document.getElementById('pipeline-terminal').innerHTML = ''">Clear Console</button>
+          </div>
+          <div class="terminal-panel" id="pipeline-terminal" style="min-height: 250px;">
+            <!-- Live pipeline logs will output here -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
